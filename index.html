@@ -22,7 +22,7 @@ h2{color:var(--navy);font-size:1.8rem;margin:0 0 6px}
 header{position:sticky;top:0;background:var(--navy);color:#fff;z-index:5}
 header .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .logo{font-size:1.4rem;color:var(--gold);font-weight:bold;margin-right:auto}
-header a{color:#fff;text-decoration:none;font-size:.95rem}
+header a{color:#fff;text-decoration:none;font-size:.95rem}header a.logo{color:var(--gold);font-size:1.4rem;cursor:pointer;display:flex;align-items:center;gap:9px;order:-1}.logo svg{flex:none}.logo span{display:flex;flex-direction:column;line-height:1.05}.logo small{font:700 .56rem/1.4 system-ui,sans-serif;letter-spacing:.14em;color:#fff;white-space:nowrap}
 .hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:64px 0}
 .hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 14px;max-width:760px}
 .hero p{max-width:640px;color:#d8deea}
@@ -42,7 +42,7 @@ input[type=checkbox]{width:auto;margin-right:8px}
 details{background:#fff;border-radius:8px;padding:12px 16px;margin-top:10px}summary{cursor:pointer;font-weight:bold;color:var(--navy)}
 footer{background:var(--navy);color:#cfd6e6;padding:30px 0;font-size:.95rem}footer a{color:var(--gold)}
 #result{display:none;margin-top:16px}
-[hidden]{display:none!important}@media(max-width:600px){header{position:static}}
+[hidden]{display:none!important}section{scroll-margin-top:62px}@media(max-width:600px){section{scroll-margin-top:96px}}
 .bar{height:8px;background:#e6e2d3;border-radius:8px;margin:10px 0}.bar i{display:block;height:100%;width:25%;background:var(--gold);border-radius:8px;transition:width .3s}
 fieldset{border:0;padding:0;margin:0}fieldset[hidden]{display:none}legend{font:bold 1.2rem Georgia,serif;color:var(--navy);padding:0}
 .flow{max-width:760px;margin:16px auto}.round{background:var(--card);border-radius:10px;padding:12px;box-shadow:0 2px 10px #0d22441a}
@@ -94,7 +94,7 @@ footer{padding-bottom:84px}
 .round.shut>.rh::after{content:" ▸"}.round.shut>:not(.rh){display:none}
 </style>
 <header><div class="wrap">
-<span class="logo">BDB</span>
+<a class="logo" data-no href="#" title="Home" aria-label="Home" onclick="event.preventDefault();history.replaceState(null,'',location.pathname+location.search);window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c9a227"/><g fill="#0e2144"><rect x="8" y="25" width="6" height="8" rx="1.5"/><rect x="17" y="21" width="6" height="12" rx="1.5"/><rect x="26" y="17" width="6" height="16" rx="1.5"/></g><path d="M8 19 L17 13 L22 16 L31 8" fill="none" stroke="#0e2144" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 7.5 H32 V14.5" fill="none" stroke="#0e2144" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>BDB</b><small>SOLUTIONS BOARD</small></span></a>
 <a href="#overview">Overview</a><a href="#action">Business owner</a><a href="#trial">ERP trial</a><a href="#join">Expert</a><a href="#book">Free Session</a>
 <span class="lang" data-no><button type="button" data-l="0">Hinglish</button><button type="button" data-l="1">English</button><button type="button" data-l="2">हिन्दी</button></span>
 </div></header>
