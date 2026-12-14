@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BDB – Business Development Solutions Board</title>
-<meta name="description" content="भाषण नहीं, आज से अमल। अपनी business रुकावट पहचानिए और इस हफ़्ते का काम लीजिए।">
+<meta name="description" content="No lectures. Action from today. Find what is holding your business back and get this week's tasks.">
 <link rel="canonical" href="https://bdsboards.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d2244'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' font-weight='bold' text-anchor='middle' fill='%23c9a227'%3EBDB%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bdsboards.com/">
 <meta property="og:title" content="BDB – Business Development Solutions Board">
-<meta property="og:description" content="भाषण नहीं, आज से अमल। अपनी business रुकावट पहचानिए और इस हफ़्ते का काम लीजिए।">
-<meta property="og:image" content="https://bdsboards.com/og.png">
+<meta property="og:description" content="No lectures. Action from today. Find what is holding your business back and get this week's tasks.">
+<meta property="og:image" content="https://bdsboards.com/og.png?en">
 <style>
 :root{--navy:#0d2244;--navy2:#16315e;--gold:#c9a227;--bg:#f7f5ee;--card:#fff;--ink:#1c2433;--mut:#5b6475}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -318,7 +318,7 @@ footer{padding-bottom:84px}
 <details><summary>Meri jaankari ka kya hota hai?</summary>सिर्फ़ संपर्क, सही सलाह और session के लिए use होती है। नाम, mobile, email और form की जानकारी आप खुद भेजते हैं तभी BDB तक पहुँचती है। आपकी अनुमति हो तो देखे गए हिस्सों और चलाए गए tools का सार भी BDB तक पहुँच सकता है। अनुमति कभी भी बदल सकते हैं। हटवाने के लिए BDB को message कीजिए।</details>
 </div></section>
 
-<a id="waf" href="https://wa.me/919166421217?text=Namaste%20BDB%2C%20mujhe%20jaankari%20chahiye." target="_blank" rel="noopener" data-no>WhatsApp</a>
+<a id="waf" href="https://wa.me/919166421217?text=Hello%20BDB%2C%20I%20would%20like%20more%20information." target="_blank" rel="noopener" data-no>WhatsApp</a>
 <footer><div class="wrap">
 <b>BDB – Business Development Solutions Board</b> · Jodhpur, Rajasthan<br>
 WhatsApp: <a href="https://wa.me/919166421217" target="_blank" rel="noopener">+91 91664 21217</a> · Email: <a href="mailto:master@bdsboard.com">master@bdsboard.com</a><br>
@@ -347,7 +347,7 @@ const SHEET_URL = "";  // Google Apps Script web app ka URL (khaali = sirf messa
 const DEFAULT_SLOTS = ["10:00 – 11:00","12:00 – 13:00","16:00 – 17:00","19:00 – 20:00"];
 /* ===================================== */
 const $ = id => document.getElementById(id);
-let L = 0; // 0 Hinglish, 1 English, 2 Hindi
+let L = 0; // 0 Hinglish, 1 English, 2 Hindi. Page khulne par English (neeche).
 const t = s => T[s] ? T[s][L ? L-1 : 2] : s;
 const tf = (s, ...a) => a.reduce((r,v,i) => r.replace("{" + i + "}", v), t(s));
 EXPERTS.forEach(x => {
@@ -503,10 +503,11 @@ function setLang(l){
   nodes().forEach(n => { if (n.orig === undefined) n.orig = n.nodeValue; const k = n.orig.trim(); n.nodeValue = n.orig.replace(k, t(k)); });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.l === l));
   meter(); plan(); calc(); gapCalc(); show(at); $("hint").textContent = ""; $("rhint").textContent = "";
-  try { localStorage.setItem("bdbLang", l); } catch(e){}
+  document.documentElement.lang = l === 1 ? "en" : "hi";
 }
-document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(+b.dataset.l));
-let saved = 0; try { saved = +localStorage.getItem("bdbLang") || 0; } catch(e){}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { setLang(+b.dataset.l); try { localStorage.setItem("bdbLangPick", b.dataset.l); } catch(e){} });
+/* Default English; visitor ne khud bhasha chuni ho to wahi */
+let saved = 1; try { const v = localStorage.getItem("bdbLangPick"); if (v !== null) saved = +v; } catch(e){}
 setLang(saved);
 </script>
 <script>
