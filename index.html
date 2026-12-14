@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BDB – Business Development Solutions Board</title>
-<meta name="description" content="Subject experts for MSMEs: share your problem, pick a time slot, get an action plan.">
+<meta name="description" content="भाषण नहीं, आज से अमल। अपनी business रुकावट पहचानिए और इस हफ़्ते का काम लीजिए।">
+<link rel="canonical" href="https://bdsboards.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d2244'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' font-weight='bold' text-anchor='middle' fill='%23c9a227'%3EBDB%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bdsboards.com/">
+<meta property="og:title" content="BDB – Business Development Solutions Board">
+<meta property="og:description" content="भाषण नहीं, आज से अमल। अपनी business रुकावट पहचानिए और इस हफ़्ते का काम लीजिए।">
+<meta property="og:image" content="https://bdsboards.com/og.png">
 <style>
 :root{--navy:#0d2244;--navy2:#16315e;--gold:#c9a227;--bg:#f7f5ee;--card:#fff;--ink:#1c2433;--mut:#5b6475}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -63,6 +70,10 @@ fieldset{border:0;padding:0;margin:0}fieldset[hidden]{display:none}legend{font:b
 .deliv{margin-top:8px;border:2px solid var(--gold);border-radius:8px;padding:8px 10px;font-weight:bold;color:var(--navy)}
 .deliv span{color:var(--gold);display:block}.deliv ul{margin:2px 0 6px;padding-left:20px}.deliv p{margin:0}
 .plan .old{color:var(--mut);font-weight:normal;margin:2px 0 10px}.plan .win{font-weight:bold;color:var(--navy);margin:2px 0}
+header a{font-weight:bold}
+#waf{position:fixed;right:14px;bottom:14px;z-index:4;background:#1f9d55;color:#fff;font-weight:bold;text-decoration:none;border-radius:30px;padding:12px 18px;box-shadow:0 6px 18px #0005}
+footer{padding-bottom:84px}
+@media(max-width:600px){header .wrap{gap:8px 14px}header .lang{order:1}header a{order:2}}
 </style>
 </head>
 <body>
@@ -74,7 +85,7 @@ fieldset{border:0;padding:0;margin:0}fieldset[hidden]{display:none}legend{font:b
 </style>
 <header><div class="wrap">
 <span class="logo">BDB</span>
-<a href="#action">Aaj ka kaam</a><a href="#path">Raasta</a><a href="#gap">Gap Check</a><a href="#register">Register</a><a href="#trial">ERP Trial</a><a href="#join">Expert बनिए</a><a href="#experts">Experts</a><a href="#book">Book a Slot</a>
+<a href="#action">Business owner</a><a href="#trial">ERP trial</a><a href="#join">Expert</a><a href="#book">Book a Slot</a>
 <span class="lang" data-no><button type="button" data-l="0">Hinglish</button><button type="button" data-l="1">English</button><button type="button" data-l="2">हिन्दी</button></span>
 </div></header>
 
@@ -134,48 +145,6 @@ fieldset{border:0;padding:0;margin:0}fieldset[hidden]{display:none}legend{font:b
 <p class="mut">Aap kisi bhi round par ruk sakte hain ya messages band karwa sakte hain. Profit double hamara lakshya hai, guarantee nahi.</p></div>
 </div></section>
 
-<section id="register" style="background:#fff"><div class="wrap">
-<h2>Apne vision ke saath register kijiye</h2>
-<p>Aapka business 2, 4 ya 10 saal mein kahan hona chahiye? Wahin se shuruaat karte hain. Ek baar mein sab batane ki zarurat nahi: sirf naam aur mobile zaroori hai, baaki jitna bharosa ho utna bhariye.</p>
-<form id="reg" class="card" novalidate>
-<input type="hidden" name="Gap check"><div class="mut" id="stepLabel" data-no aria-live="polite"></div><div class="bar"><i id="prog"></i></div>
-
-<fieldset data-t="Parichay"><legend>Aapse parichay</legend>
-<label>Naam *<input name="Naam" required></label>
-<label>Mobile *<input name="Mobile" type="tel" required pattern="[0-9+ ]{10,15}"></label>
-<label><span>Email *</span><input name="Email" type="email" required autocomplete="email"></label>
-<label>Business ka naam<input name="Business"></label>
-<label>City<input name="City"></label></fieldset>
-
-<fieldset data-t="Vision" hidden><legend>Aapka vision</legend>
-<p class="mut">Andaza kaafi hai. Na batana chahein to khaali chhod dijiye.</p>
-<label>Aap apne business ko kya banana chahte hain?<textarea name="Mera vision" rows="3"></textarea></label>
-<label>Is saal ki sales (₹ lakh)<input name="Current sales (lakh)" type="number" min="0" step="any"></label>
-<label>Is saal ka net profit (₹ lakh)<input name="Current net profit (lakh)" id="np" type="number" step="any"></label>
-<label>2 saal ka net profit target (₹ lakh)<input name="2 saal profit target (lakh)" id="np2" type="number" step="any"></label>
-<p class="mut">BDB ka lakshya: 2 saal mein profit double. Aap yeh number badal sakte hain.</p>
-<details><summary>Lambe samay ke target (optional)</summary>
-<label>4 saal ka net profit (₹ lakh)<input name="4 saal profit target (lakh)" type="number" step="any"></label>
-<label>6 saal ka net profit (₹ lakh)<input name="6 saal profit target (lakh)" type="number" step="any"></label>
-<label>8 saal ka net profit (₹ lakh)<input name="8 saal profit target (lakh)" type="number" step="any"></label>
-<label>10 saal ka net profit (₹ lakh)<input name="10 saal profit target (lakh)" type="number" step="any"></label></details></fieldset>
-
-<fieldset data-t="Chunauti" hidden><legend>Challenges aur chahe gaye results</legend>
-<label>Sabse badi rukavat kis mein hai?<select name="Challenge area"><option value="">Chuniye (optional)</option><option>Enquiry / leads kam</option><option>Enquiry se order kam</option><option>Profit / margin</option><option>Delivery samay par nahi</option><option>Team alignment nahi</option><option>Kaam TAT mein poora nahi</option><option>Team ko motivate karne mein zyada mehnat</option><option>Team aur delegation</option><option>Sab kuch owner par nirbhar</option><option>Cash flow</option></select></label>
-<label>Challenge apne shabdon mein<textarea name="Challenge" rows="3"></textarea></label>
-<label>Aap kaunsa result dekhna chahte hain?<textarea name="Chahiye result" rows="2"></textarea></label></fieldset>
-
-<fieldset data-t="Bhejiye" hidden><legend>Jaanch kar bhejiye</legend>
-<p>Neeche wahi likha hai jo aapne bhara. Aap bhejenge tabhi BDB tak pahunchega.</p>
-<textarea id="regMsg" rows="11" readonly></textarea>
-<label style="font-weight:normal"><input type="checkbox" id="agree">Main sehmat hoon ki BDB yeh jaankari sirf mujhse sampark aur salah ke liye use kare.</label></fieldset>
-
-<div><button type="button" class="btn alt" id="back" style="color:var(--navy)">Peeche</button><button class="btn" id="next" data-no>Aage</button><button type="button" class="btn alt" id="early" style="color:var(--navy)">Abhi itna hi bhejein</button></div>
-<div id="send" hidden><a class="btn" id="rwa" target="_blank" rel="noopener">WhatsApp</a><a class="btn" id="rmail">Email</a><button type="button" class="btn" id="rcopy">Copy</button><p class="mut" id="rhint" data-no></p></div>
-<p class="mut">Aadha bhara form sirf aapke browser mein save rehta hai, taaki aap baad mein wahin se shuru kar sakein. <a href="#register" id="wipe">Mera data mitayein</a></p>
-</form>
-
-</div></section>
 
 <section id="trial" style="background:#fff"><div class="wrap">
 <div style="background:linear-gradient(120deg,#0F2144,#5B2A86);color:#fff;border:3px solid #C9A227;border-radius:16px;padding:24px">
@@ -256,20 +225,62 @@ fieldset{border:0;padding:0;margin:0}fieldset[hidden]{display:none}legend{font:b
 <div class="out" id="calcOut" data-no aria-live="polite"></div>
 </div></section>
 
+<section id="register" style="background:#fff"><div class="wrap">
+<h2>Apne vision ke saath register kijiye</h2>
+<p>Aapka business 2, 4 ya 10 saal mein kahan hona chahiye? Wahin se shuruaat karte hain. Ek baar mein sab batane ki zarurat nahi: sirf naam aur mobile zaroori hai, baaki jitna bharosa ho utna bhariye.</p>
+<form id="reg" class="card" novalidate>
+<input type="hidden" name="Gap check"><div class="mut" id="stepLabel" data-no aria-live="polite"></div><div class="bar"><i id="prog"></i></div>
+
+<fieldset data-t="Parichay"><legend>Aapse parichay</legend>
+<label>Naam *<input name="Naam" required></label>
+<label>Mobile *<input name="Mobile" type="tel" required pattern="[0-9+ ]{10,15}"></label>
+<label><span>Email *</span><input name="Email" type="email" required autocomplete="email"></label>
+<label>Business ka naam<input name="Business"></label>
+<label>City<input name="City"></label></fieldset>
+
+<fieldset data-t="Vision" hidden><legend>Aapka vision</legend>
+<p class="mut">Andaza kaafi hai. Na batana chahein to khaali chhod dijiye.</p>
+<label>Aap apne business ko kya banana chahte hain?<textarea name="Mera vision" rows="3"></textarea></label>
+<label>Is saal ki sales (₹ lakh)<input name="Current sales (lakh)" type="number" min="0" step="any"></label>
+<label>Is saal ka net profit (₹ lakh)<input name="Current net profit (lakh)" id="np" type="number" step="any"></label>
+<label>2 saal ka net profit target (₹ lakh)<input name="2 saal profit target (lakh)" id="np2" type="number" step="any"></label>
+<p class="mut">BDB ka lakshya: 2 saal mein profit double. Aap yeh number badal sakte hain.</p>
+<details><summary>Lambe samay ke target (optional)</summary>
+<label>4 saal ka net profit (₹ lakh)<input name="4 saal profit target (lakh)" type="number" step="any"></label>
+<label>6 saal ka net profit (₹ lakh)<input name="6 saal profit target (lakh)" type="number" step="any"></label>
+<label>8 saal ka net profit (₹ lakh)<input name="8 saal profit target (lakh)" type="number" step="any"></label>
+<label>10 saal ka net profit (₹ lakh)<input name="10 saal profit target (lakh)" type="number" step="any"></label></details></fieldset>
+
+<fieldset data-t="Chunauti" hidden><legend>Challenges aur chahe gaye results</legend>
+<label>Sabse badi rukavat kis mein hai?<select name="Challenge area"><option value="">Chuniye (optional)</option><option>Enquiry / leads kam</option><option>Enquiry se order kam</option><option>Profit / margin</option><option>Delivery samay par nahi</option><option>Team alignment nahi</option><option>Kaam TAT mein poora nahi</option><option>Team ko motivate karne mein zyada mehnat</option><option>Team aur delegation</option><option>Sab kuch owner par nirbhar</option><option>Cash flow</option></select></label>
+<label>Challenge apne shabdon mein<textarea name="Challenge" rows="3"></textarea></label>
+<label>Aap kaunsa result dekhna chahte hain?<textarea name="Chahiye result" rows="2"></textarea></label></fieldset>
+
+<fieldset data-t="Bhejiye" hidden><legend>Jaanch kar bhejiye</legend>
+<p>Neeche wahi likha hai jo aapne bhara. Aap bhejenge tabhi BDB tak pahunchega.</p>
+<textarea id="regMsg" rows="11" readonly></textarea>
+<label style="font-weight:normal"><input type="checkbox" id="agree">Main sehmat hoon ki BDB yeh jaankari sirf mujhse sampark aur salah ke liye use kare.</label></fieldset>
+
+<div><button type="button" class="btn alt" id="back" style="color:var(--navy)">Peeche</button><button class="btn" id="next" data-no>Aage</button><button type="button" class="btn alt" id="early" style="color:var(--navy)">Abhi itna hi bhejein</button></div>
+<div id="send" hidden><a class="btn" id="rwa" target="_blank" rel="noopener">WhatsApp</a><a class="btn" id="rmail">Email</a><button type="button" class="btn" id="rcopy">Copy</button><p class="mut" id="rhint" data-no></p></div>
+<p class="mut">Aadha bhara form sirf aapke browser mein save rehta hai, taaki aap baad mein wahin se shuru kar sakein. <a href="#register" id="wipe">Mera data mitayein</a></p>
+</form>
+
+</div></section>
 <section id="book"><div class="wrap">
 <h2>Book a Slot</h2><p class="mut">Yeh booking request hai. Slot BDB ke confirm karne par pakka hoga.</p>
 <form id="f" class="card">
-<label>Naam<input name="Naam" required></label>
-<label>Mobile<input name="Mobile" type="tel" required pattern="[0-9+ ]{10,15}"></label>
+<label>Naam<i style="font-style:normal"> *</i><input name="Naam" required></label>
+<label>Mobile<i style="font-style:normal"> *</i><input name="Mobile" type="tel" required pattern="[0-9+ ]{10,15}"></label>
 <label><span>Email *</span><input name="Email" type="email" required autocomplete="email"></label>
-<label>Business / City<input name="Business" required></label>
+<label>Business / City<i style="font-style:normal"> *</i><input name="Business" required></label>
 <label>Subject<select name="Subject" id="subj"></select></label>
 <div id="expertFields" hidden>
 <label>Aapka role<select name="Expert role" id="role" disabled><option>Owner</option><option>Manager</option><option>Technician</option></select></label>
 <label>Operation<select name="Operation" id="op" disabled></select></label></div>
-<label>Preferred date<input name="Date" type="date" id="date" required></label>
+<label>Preferred date<i style="font-style:normal"> *</i><input name="Date" type="date" id="date" required></label>
 <label>Preferred slot<select name="Slot" id="slot"></select></label>
-<label>Aapki query<textarea name="Query" rows="4" required></textarea></label>
+<label>Aapki query<i style="font-style:normal"> *</i><textarea name="Query" rows="4" required></textarea></label>
 <label style="font-weight:normal"><input type="checkbox" required>Main sehmat hoon ki BDB meri di hui jaankari sirf is query aur session ke liye use kare.</label>
 <button class="btn">Request banaiye</button>
 <div id="result"><textarea id="msg" rows="9" readonly></textarea><button type="button" class="btn" id="copy">Copy</button><a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn" id="mail">Email</a><p class="mut" id="hint" data-no></p></div>
@@ -307,8 +318,10 @@ fieldset{border:0;padding:0;margin:0}fieldset[hidden]{display:none}legend{font:b
 <details><summary>Meri jaankari ka kya hota hai?</summary>सिर्फ़ संपर्क, सही सलाह और session के लिए use होती है। नाम, mobile, email और form की जानकारी आप खुद भेजते हैं तभी BDB तक पहुँचती है। आपकी अनुमति हो तो देखे गए हिस्सों और चलाए गए tools का सार भी BDB तक पहुँच सकता है। अनुमति कभी भी बदल सकते हैं। हटवाने के लिए BDB को message कीजिए।</details>
 </div></section>
 
+<a id="waf" href="https://wa.me/919166421217?text=Namaste%20BDB%2C%20mujhe%20jaankari%20chahiye." target="_blank" rel="noopener" data-no>WhatsApp</a>
 <footer><div class="wrap">
 <b>BDB – Business Development Solutions Board</b> · Jodhpur, Rajasthan<br>
+WhatsApp: <a href="https://wa.me/919166421217" target="_blank" rel="noopener">+91 91664 21217</a> · Email: <a href="mailto:master@bdsboard.com">master@bdsboard.com</a><br>
 ERP login: <a href="https://acme.bdsboards.com" target="_blank" rel="noopener">ACME ERP</a> · <a href="https://bdb.bdsboards.com" target="_blank" rel="noopener">BDB ERP</a>
 </div></footer>
 
