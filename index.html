@@ -177,6 +177,29 @@ footer{background:var(--navy);padding-top:34px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style id="peach">
+:root{--navy:#3B1F2B;--navy2:#6B3A4A;--gold:#FF6B4A;--bg:#FFF8F3;--ink:#3B1F2B;--mut:#6B5560;--line:#F1DDD3;--btxt:#fff;--foot:#3B1F2B;--acc-rgb:255,107,74;--hero:linear-gradient(135deg,#FFE9DC 0%,#FFCDB5 60%,#FFB8A3 100%)}
+body{background:var(--bg)}
+.hero{background:var(--hero)!important;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.hero::before{width:380px;height:380px;left:-90px;top:-70px;background:rgba(var(--acc-rgb),.4);opacity:.55}
+.hero::after{width:420px;height:420px;right:-110px;bottom:-140px;background:rgba(255,255,255,.8);opacity:.55}
+.hero .wrap{position:relative;z-index:1}
+header{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 2px 18px rgba(120,60,40,.12)}
+header a,header .logo{color:var(--navy)!important}
+header a[href="#book"]{color:var(--btxt)!important}
+.lang{border-color:rgba(0,0,0,.2)}.lang button{color:var(--navy)}
+.hero h1{color:var(--navy)}.hero p{color:var(--navy);opacity:.85}.brandline{color:var(--navy2)}
+#guide{background:rgba(255,255,255,.8)!important}
+footer{background:var(--foot)!important}
+.pathbtn{border-top-color:var(--gold)!important}.tag{background:rgba(var(--acc-rgb),.18)}
+.btn,header a[href="#book"],#waf{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);background:rgba(var(--acc-rgb),.88)!important;color:var(--btxt)!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 8px 24px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.7)!important}
+.hero .btn.alt{background:rgba(255,255,255,.55)!important;color:var(--navy)!important;border:1px solid rgba(255,255,255,.95)!important}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.8)!important}
+.btn.xl-dl{background:#F6D860!important;color:#0F2144!important}
+#consent{background:#3B1F2B!important;border-color:#FF6B4A!important}
+.pathbtn[aria-pressed="true"]{background:#3B1F2B!important}
+</style>
 </head>
 <body>
 <style>
