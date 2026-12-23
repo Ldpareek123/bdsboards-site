@@ -22,7 +22,7 @@ h2{color:var(--navy);font-size:1.8rem;margin:0 0 6px}
 header{position:sticky;top:0;background:var(--navy);color:#fff;z-index:5}
 header .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .logo{font-size:1.4rem;color:var(--gold);font-weight:bold;margin-right:auto}
-header a{color:#fff;text-decoration:none;font-size:.95rem}header a.logo{color:var(--gold);font-size:1.4rem;cursor:pointer;display:flex;align-items:center;gap:9px;order:-1}.logo svg{flex:none}.logo span{display:flex;flex-direction:column;line-height:1.05}.logo small{font:700 .56rem/1.4 system-ui,sans-serif;letter-spacing:.14em;color:#fff;white-space:nowrap}
+header a{color:#fff;text-decoration:none;font-size:.95rem}header a.logo{color:var(--gold);font-size:1.4rem;cursor:pointer;display:flex;align-items:center;gap:9px;order:-1}.logo svg{flex:none}.logo span{display:flex;flex-direction:column;line-height:1.05}.logo small{font:700 .56rem/1.4 system-ui,sans-serif;letter-spacing:.14em;color:var(--logo-sub,#fff);white-space:nowrap}
 .hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:64px 0}
 .hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 14px;max-width:760px}
 .hero p{max-width:640px;color:#d8deea}
@@ -177,6 +177,11 @@ footer{background:var(--navy);padding-top:34px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>/* scroll-linked slide-up */
+.rv{opacity:1!important;transform:none!important;transition:none!important}
+.sx{will-change:translate,opacity}
+@media(prefers-reduced-motion:reduce){.sx{translate:none!important;opacity:1!important}}
+</style>
 </head>
 <body>
 <style>
@@ -878,6 +883,34 @@ document.querySelectorAll("a.xl-dl").forEach(a => a.addEventListener("click", as
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { document.getElementById("tourOpen").textContent = "▶ " + tt("Ek minute ka tour"); if (open) render(); }));
   const ob = document.getElementById("tourOpen"); if (ob) { ob.textContent = "▶ " + tt("Ek minute ka tour"); ob.onclick = start; }
   window.bdbTour = start;
+})();
+
+/* ---- scroll-linked slide-up: text rises in step with the scroll, both ways ---- */
+(function () {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const SEL = "section > .wrap > h2, section > .wrap > h3, section > .wrap > p, section > .wrap > .grid > *, section > .wrap > .plan > *, section > .wrap > .round, section > .wrap > details, section > .wrap > .cockpit > *, section > .wrap > ul, section > .wrap > form, section > .wrap > div";
+  const els = [...document.querySelectorAll(SEL)].filter(e => !e.closest("#mp,#paths,#guide,#consent,header,footer,[data-no]"));
+  if (!els.length) return;
+  els.forEach((e, i) => { e.classList.add("sx"); e._i = [...e.parentNode.children].indexOf(e) % 4; e._p = -1; });
+  document.head.insertAdjacentHTML("beforeend", "<style>" + ".sx{}" + "</style>");
+  let tick = false;
+  function run() {
+    tick = false;
+    const vh = innerHeight, rs = els.map(e => e.getBoundingClientRect());
+    els.forEach((e, k) => {
+      const t = rs[k].top, start = vh * (0.96 - e._i * 0.035), span = vh * 0.30;
+      let p = (start - t) / span; p = p < 0 ? 0 : p > 1 ? 1 : p;
+      p = p * p * (3 - 2 * p);
+      if (Math.abs(p - e._p) < 0.004) return;
+      e._p = p;
+      e.style.translate = p >= 1 ? "" : "0 " + ((1 - p) * 56).toFixed(1) + "px";
+      e.style.opacity = p >= 1 ? "" : p.toFixed(3);
+    });
+  }
+  const req = () => { if (!tick) { tick = true; requestAnimationFrame(run); } };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req);
+  addEventListener("load", req); document.addEventListener("click", () => setTimeout(req, 120));
+  run();
 })();
 </script>
 </body>
