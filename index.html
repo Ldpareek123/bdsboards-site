@@ -194,6 +194,14 @@ footer{background:var(--navy);padding-top:34px}
 .btn:not([style*="background"]):hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.8)!important}
 #waf{-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);border:1px solid rgba(255,255,255,.5);box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45)}
 </style>
+<style id="scrollfx">
+header.hdr-light{color:#0B1B3A}
+header.hdr-light a{color:#0B1B3A!important}
+header.hdr-light a.logo b{color:#8A6A00!important}
+header.hdr-light .logo small{color:#0B1B3A!important}
+.sx{will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){.sx{opacity:1!important;transform:none!important}}
+</style>
 </head>
 <body>
 <style>
@@ -923,6 +931,40 @@ document.querySelectorAll("a.xl-dl").forEach(a => a.addEventListener("click", as
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", req);
   addEventListener("load", req); document.addEventListener("click", () => setTimeout(req, 120));
   run();
+})();
+
+/* ---- scroll-synced slide-up + logo contrast ---- */
+(function(){
+  var hdr=document.querySelector("header");
+  function lum(c){var m=c.match(/[\d.]+/g);if(!m)return 0;var r=+m[0],g=+m[1],b=+m[2],a=m.length>3?+m[3]:1;r=r*a+255*(1-a);g=g*a+255*(1-a);b=b*a+255*(1-a);return (0.299*r+0.587*g+0.114*b)/255}
+  function logoFix(){if(!hdr)return;hdr.classList.toggle("hdr-light",lum(getComputedStyle(hdr).backgroundColor)>0.6)}
+  logoFix();addEventListener("scroll",logoFix,{passive:true});addEventListener("resize",logoFix);
+  try{new MutationObserver(logoFix).observe(document.documentElement,{attributes:true,attributeFilter:["style","class"]});new MutationObserver(logoFix).observe(document.body,{attributes:true,attributeFilter:["class","style"]})}catch(e){}
+  setInterval(logoFix,1500);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var items=[];
+  document.querySelectorAll("section > .wrap").forEach(function(w){
+    [].forEach.call(w.children,function(c){
+      if(/^(SCRIPT|STYLE)$/.test(c.tagName)||c.matches("a.btn,button,.btn"))return;
+      var kids=c.matches(".grid,.plan,.cockpit,.chips")?[].slice.call(c.children):[c];
+      kids.forEach(function(k,i){if(!/^(SCRIPT|STYLE)$/.test(k.tagName)&&!k.matches("a.btn,button,.btn")){k.classList.add("sx");items.push({el:k,i:Math.min(i,5)})}})
+    })
+  });
+  var ticking=false;
+  function run(){
+    ticking=false;var vh=innerHeight,res=[];
+    for(var n=0;n<items.length;n++){var r=items[n].el.getBoundingClientRect();
+      var start=vh*1.0+items[n].i*14,end=vh*0.64;
+      var p=(start-r.top)/(start-end);p=p<0?0:p>1?1:p;p=1-Math.pow(1-p,2.2);
+      res.push(p)}
+    for(var m=0;m<items.length;m++){var p2=res[m],e=items[m].el;
+      if(p2>=0.999){e.style.opacity="";e.style.transform=""}
+      else{e.style.opacity=p2.toFixed(3);e.style.transform="translate3d(0,"+((1-p2)*56).toFixed(1)+"px,0)"}}
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(run)}}
+  addEventListener("scroll",req,{passive:true});addEventListener("resize",req);
+  document.addEventListener("click",function(){setTimeout(req,120)});
+  run();setTimeout(run,300);setTimeout(run,1200);
 })();
 </script>
 </body>
